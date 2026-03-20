@@ -7,13 +7,35 @@ defineProps<{
 </script>
 
 <template>
-  <section v-if="agent">
-    <h2>Selected Agent</h2>
-    <p><strong>ID:</strong> {{ agent.id }}</p>
-    <p><strong>Name:</strong> {{ agent.firstName }} {{ agent.lastName }}</p>
-    <p><strong>Email:</strong> {{ agent.email }}</p>
-    <p><strong>Mobile:</strong> {{ agent.mobileNumber }}</p>
-    <p><strong>Created At:</strong> {{ new Date(agent.createdAt).toLocaleString() }}</p>
-    <p><strong>Updated At:</strong> {{ new Date(agent.updatedAt).toLocaleString() }}</p>
-  </section>
+  <div v-if="agent" class="details-panel">
+    <div class="detail-row">
+      <span>ID</span>
+      <strong>{{ agent.id }}</strong>
+    </div>
+    <div class="detail-row">
+      <span>Name</span>
+      <strong>{{ agent.firstName }} {{ agent.lastName }}</strong>
+    </div>
+    <div class="detail-row">
+      <span>Email</span>
+      <strong>{{ agent.email }}</strong>
+    </div>
+    <div class="detail-row">
+      <span>Mobile</span>
+      <strong>{{ agent.mobileNumber }}</strong>
+    </div>
+    <div class="detail-row">
+      <span>Created At</span>
+      <strong>{{ new Date(agent.createdAt).toLocaleString() }}</strong>
+    </div>
+    <div class="detail-row">
+      <span>Updated At</span>
+      <strong>{{ new Date(agent.updatedAt).toLocaleString() }}</strong>
+    </div>
+  </div>
+
+  <div v-else class="empty-state">
+    <p>No agent selected.</p>
+    <span>Select an agent from the table to view details.</span>
+  </div>
 </template>

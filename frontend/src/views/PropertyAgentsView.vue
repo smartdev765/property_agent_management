@@ -55,8 +55,9 @@ const handleSubmit = async (payload: PropertyAgentPayload) => {
 
 const handleEdit = (agent: PropertyAgent) => {
   editingAgent.value = agent;
-  successMessage.value = "";
+  selectedAgent.value = agent;
   errorMessage.value = "";
+  successMessage.value = "";
 };
 
 const handleView = (agent: PropertyAgent) => {
@@ -102,26 +103,65 @@ onMounted(loadAgents);
 </script>
 
 <template>
-  <main>
-    <h1>Property Agent Management</h1>
+  <main class="page-shell">
+    <section class="page-header">
+      <div>
+        <h1>Property Agent Management</h1>
+        <p>Manage property agents for the rental operations platform.</p>
+      </div>
+    </section>
 
-    <p v-if="errorMessage">{{ errorMessage }}</p>
-    <p v-if="successMessage">{{ successMessage }}</p>
+    <div v-if="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
 
-    <PropertyAgentForm
-      :editing-agent="editingAgent"
-      :loading="loading"
-      @submit="handleSubmit"
-      @cancel="handleCancelEdit"
-    />
+    <div v-if="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
 
-    <PropertyAgentTable
-      :agents="agents"
-      @edit="handleEdit"
-      @view="handleView"
-      @delete="handleDelete"
-    />
+    <section class="dashboard-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>{{ editingAgent ? "Edit Agent" : "Create Agent" }}</h2>
+          <p>
+            {{
+              editingAgent
+                ? "Update the selected agent details."
+                : "Add a new property agent to the system."
+            }}
+          </p>
+        </div>
 
-    <PropertyAgentDetails :agent="selectedAgent" />
+        <PropertyAgentForm
+          :editing-agent="editingAgent"
+          :loading="loading"
+          @submit="handleSubmit"
+          @cancel="handleCancelEdit"
+        />
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Selected Agent</h2>
+          <p>View the currently selected agent details.</p>
+        </div>
+
+        <PropertyAgentDetails :agent="selectedAgent" />
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="card-header">
+        <h2>Property Agents</h2>
+        <p>Browse, review, and manage all agents.</p>
+      </div>
+
+      <PropertyAgentTable
+        :agents="agents"
+        @edit="handleEdit"
+        @view="handleView"
+        @delete="handleDelete"
+      />
+    </section>
   </main>
 </template>

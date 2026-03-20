@@ -13,17 +13,15 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <section>
-    <h2>Property Agents</h2>
-
-    <table>
+  <div class="table-wrapper">
+    <table v-if="agents.length" class="agents-table">
       <thead>
         <tr>
           <th>Name</th>
           <th>Email</th>
           <th>Mobile</th>
           <th>Updated</th>
-          <th>Actions</th>
+          <th class="actions-col">Actions</th>
         </tr>
       </thead>
 
@@ -33,13 +31,18 @@ const emit = defineEmits<{
           <td>{{ agent.email }}</td>
           <td>{{ agent.mobileNumber }}</td>
           <td>{{ new Date(agent.updatedAt).toLocaleString() }}</td>
-          <td>
-            <button @click="$emit('view', agent)">View</button>
-            <button @click="$emit('edit', agent)">Edit</button>
-            <button @click="$emit('delete', agent)">Delete</button>
+          <td class="actions">
+            <button class="btn btn-ghost" @click="emit('view', agent)">View</button>
+            <button class="btn btn-secondary" @click="emit('edit', agent)">Edit</button>
+            <button class="btn btn-danger" @click="emit('delete', agent)">Delete</button>
           </td>
         </tr>
       </tbody>
     </table>
-  </section>
+
+    <div v-else class="empty-state">
+      <p>No agents found.</p>
+      <span>Create your first property agent to get started.</span>
+    </div>
+  </div>
 </template>

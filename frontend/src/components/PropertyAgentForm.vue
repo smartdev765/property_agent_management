@@ -39,50 +39,49 @@ watch(
 
 const onSubmit = () => {
   emit("submit", {
-    firstName: form.firstName,
-    lastName: form.lastName,
-    email: form.email,
-    mobileNumber: form.mobileNumber,
+    firstName: form.firstName.trim(),
+    lastName: form.lastName.trim(),
+    email: form.email.trim(),
+    mobileNumber: form.mobileNumber.trim(),
   });
-};
-
-const onCancel = () => {
-  emit("cancel");
 };
 </script>
 
 <template>
-  <section>
-    <h2>{{ editingAgent ? "Edit Agent" : "Create Agent" }}</h2>
+  <form class="agent-form" @submit.prevent="onSubmit">
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input id="firstName" v-model="form.firstName" type="text" placeholder="Enter first name" />
+    </div>
 
-    <form @submit.prevent="onSubmit">
-      <div>
-        <label>First Name</label>
-        <input v-model="form.firstName" type="text" />
-      </div>
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input id="lastName" v-model="form.lastName" type="text" placeholder="Enter last name" />
+    </div>
 
-      <div>
-        <label>Last Name</label>
-        <input v-model="form.lastName" type="text" />
-      </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" v-model="form.email" type="email" placeholder="Enter email address" />
+    </div>
 
-      <div>
-        <label>Email</label>
-        <input v-model="form.email" type="email" />
-      </div>
+    <div class="form-group">
+      <label for="mobileNumber">Mobile Number</label>
+      <input id="mobileNumber" v-model="form.mobileNumber" type="text" placeholder="Enter mobile number" />
+    </div>
 
-      <div>
-        <label>Mobile Number</label>
-        <input v-model="form.mobileNumber" type="text" />
-      </div>
-
-      <button type="submit" :disabled="loading">
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" :disabled="loading">
         {{ loading ? "Saving..." : editingAgent ? "Update Agent" : "Create Agent" }}
       </button>
 
-      <button v-if="editingAgent" type="button" @click="onCancel">
+      <button
+        v-if="editingAgent"
+        class="btn btn-secondary"
+        type="button"
+        @click="$emit('cancel')"
+      >
         Cancel
       </button>
-    </form>
-  </section>
+    </div>
+  </form>
 </template>
