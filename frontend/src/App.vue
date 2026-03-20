@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import PropertyAgentsView from "./views/PropertyAgentsView.vue";
 </script>
 
 <template>
-  <HelloWorld />
+  <PropertyAgentsView />
 </template>
